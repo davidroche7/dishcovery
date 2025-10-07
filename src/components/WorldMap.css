@@ -1,0 +1,293 @@
+.world-map__wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.world-map__canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(circle at 40% 35%, rgba(51, 113, 106, 0.35), transparent 55%),
+    linear-gradient(180deg, #061213 0%, #040808 100%);
+  border-radius: 32px;
+  overflow: hidden;
+  border: 1px solid rgba(115, 247, 228, 0.12);
+  box-shadow: 0 32px 120px rgba(0, 0, 0, 0.45);
+  isolation: isolate;
+  transition: filter 220ms ease;
+}
+
+.world-map__status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 35;
+  pointer-events: none;
+  background: radial-gradient(circle at 40% 40%, rgba(7, 17, 18, 0.55), rgba(2, 8, 9, 0.8));
+}
+
+.world-map__status-card {
+  pointer-events: auto;
+  padding: 1.15rem 1.5rem;
+  border-radius: 18px;
+  border: 1px solid rgba(116, 239, 218, 0.16);
+  background: rgba(6, 16, 17, 0.88);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  color: rgba(226, 245, 240, 0.85);
+  font-family: "Inter", "Helvetica Neue", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: center;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+}
+
+
+.world-map__canvas--dimmed {
+  filter: brightness(0.78);
+}
+
+.world-map__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.world-map__country {
+  transition: transform 180ms ease, filter 180ms ease;
+  outline: none;
+}
+
+.world-map__country {
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 0.6;
+  transition: filter 180ms ease, stroke 180ms ease, stroke-width 180ms ease;
+}
+
+.world-map__country--hovered {
+  filter: drop-shadow(0 0 6px rgba(255, 180, 120, 0.45));
+  stroke: #ffb18a;
+  stroke-width: 0.9;
+}
+
+.world-map__country--selected {
+  filter: drop-shadow(0 0 12px rgba(255, 196, 140, 0.65));
+  stroke: #f87171;
+  stroke-width: 1.1;
+}
+
+.world-map__country:focus-visible {
+  stroke: #ffb793;
+  stroke-width: 1.1;
+}
+
+.map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -110%);
+  z-index: 20;
+}
+
+.map-tooltip__card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(8, 20, 21, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(111, 237, 216, 0.16);
+  min-width: 220px;
+  max-width: 280px;
+  color: #f3f5f4;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+}
+
+.map-tooltip__flag {
+  width: 36px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.map-tooltip__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.map-tooltip__country {
+  font-family: "Playfair Display", "Georgia", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+.map-tooltip__hook {
+  font-family: "Inter", "Helvetica Neue", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.75rem;
+  color: rgba(232, 247, 243, 0.78);
+}
+
+.world-map__random {
+  position: absolute;
+  right: 32px;
+  bottom: 32px;
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.4rem;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 193, 148, 0.32), rgba(255, 118, 78, 0.9));
+  color: #1b120b;
+  font-family: "Inter", "Helvetica Neue", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 18px 45px rgba(255, 146, 96, 0.45), inset 0 1px 0 rgba(255, 240, 220, 0.9);
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.world-map__random:focus-visible {
+  outline: 2px solid rgba(255, 198, 144, 0.9);
+  outline-offset: 3px;
+}
+
+.map-card {
+  position: absolute;
+  transform: translate(-50%, -10%);
+  z-index: 30;
+  background: rgba(10, 22, 23, 0.88);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  border: 1px solid rgba(113, 238, 216, 0.16);
+  width: min(320px, 80vw);
+  padding: 1.25rem 1.35rem;
+  color: #f4f8f7;
+  box-shadow: 0 32px 120px rgba(0, 0, 0, 0.55);
+}
+
+.map-card__pointer {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  width: 26px;
+  height: 26px;
+  background: inherit;
+  border-left: 1px solid rgba(113, 238, 216, 0.16);
+  border-bottom: 1px solid rgba(113, 238, 216, 0.16);
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 4px;
+}
+
+.map-card__header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.map-card__flag {
+  width: 48px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  object-fit: cover;
+}
+
+.map-card__title {
+  font-family: "Playfair Display", "Georgia", serif;
+  font-size: 1.4rem;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.map-card__subtitle {
+  font-family: "Inter", "Helvetica Neue", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.85rem;
+  color: rgba(226, 245, 240, 0.78);
+  margin: 0.25rem 0 0;
+}
+
+.map-card__silhouette {
+  margin: 1rem 0;
+  padding: 0.65rem;
+  border-radius: 14px;
+  background: rgba(13, 33, 34, 0.6);
+  border: 1px solid rgba(123, 242, 220, 0.12);
+}
+
+.map-card__silhouette svg {
+  width: 100%;
+  height: 120px;
+  fill: rgba(123, 242, 220, 0.45);
+  stroke: rgba(123, 242, 220, 0.6);
+  stroke-width: 0.6;
+}
+
+.map-card__summary {
+  margin: 0 0 1.2rem;
+  font-family: "Inter", "Helvetica Neue", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  color: rgba(234, 251, 246, 0.88);
+}
+
+.map-card__actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.map-card__cta {
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.6rem;
+  background: linear-gradient(135deg, #ffb88a 10%, #ff7b5c 90%);
+  color: #27160a;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(255, 140, 96, 0.45);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.map-card__cta:focus-visible {
+  outline: 2px solid rgba(255, 226, 204, 0.9);
+  outline-offset: 3px;
+}
+
+.map-card__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(255, 140, 96, 0.55);
+}
+
+.map-card__dismiss {
+  background: transparent;
+  color: rgba(236, 247, 244, 0.74);
+  border: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+}
+
+.map-card__dismiss:focus-visible {
+  outline: 2px solid rgba(255, 198, 144, 0.65);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .world-map__canvas {
+    border-radius: 20px;
+  }
+
+  .world-map__random {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .map-card {
+    transform: translate(-50%, -5%);
+  }
+}

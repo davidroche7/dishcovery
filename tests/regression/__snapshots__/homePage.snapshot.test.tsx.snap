@@ -1,0 +1,40 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`HomePage regression > matches snapshot 1`] = `
+<DocumentFragment>
+  <section
+    class="home-hero"
+  >
+    <div
+      class="home-hero__intro"
+    >
+      <span
+        class="home-hero__eyebrow"
+      >
+        Curated global flavours
+      </span>
+      <h1
+        class="home-hero__headline"
+      >
+        Chart your next culinary journey across the globe.
+      </h1>
+      <p
+        class="home-hero__lede"
+      >
+        Explore every coastline, mountain, and market through national dishes, culture-rich stories, and meticulous sourcing. Hover, tap, or let fate guide you to a new table.
+      </p>
+    </div>
+    <div
+      data-testid="mock-world-map"
+    />
+    <aside
+      aria-label="How to explore"
+      class="home-hero__note"
+    >
+      <p>
+        Use your keyboard or mouse to highlight countries. Activate a country to learn about its culinary heartbeat, and keep a passport of where you’ve dined—or dream to.
+      </p>
+    </aside>
+  </section>
+</DocumentFragment>
+`;

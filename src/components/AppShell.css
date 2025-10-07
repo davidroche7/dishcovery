@@ -1,0 +1,33 @@
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at 20% 20%, rgba(45, 98, 94, 0.4), transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(83, 37, 24, 0.3), transparent 40%),
+    linear-gradient(180deg, #040808 0%, #020404 55%, #010202 100%);
+  color: #ecf8f5;
+  padding: 140px clamp(1.5rem, 4vw, 3.5rem) 48px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.app-shell__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell__footer {
+  color: rgba(231, 246, 242, 0.62);
+  text-align: center;
+  font-family: "Inter", "Helvetica Neue", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 120px 1rem 32px;
+    gap: 32px;
+  }
+}

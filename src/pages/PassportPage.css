@@ -1,0 +1,71 @@
+.passport-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.passport-page__actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.passport-page__actions a {
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(85, 214, 190, 0.25);
+  color: #86ffdf;
+  border: 1px solid rgba(134, 255, 223, 0.4);
+}
+
+.passport-page__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.passport-page__item {
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 18, 28, 0.85);
+  box-shadow: 0 10px 26px rgba(2, 8, 20, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.passport-page__item header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.passport-page__links {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.passport-page__links a,
+.passport-page__links button {
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(85, 214, 190, 0.15);
+  color: inherit;
+}
+
+.passport-page__links button {
+  background: rgba(255, 99, 71, 0.15);
+  border-color: rgba(255, 99, 71, 0.3);
+}
+
+.passport-page__empty {
+  padding: 2rem;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  color: rgba(247, 248, 250, 0.75);
+}
