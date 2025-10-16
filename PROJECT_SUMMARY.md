@@ -5,6 +5,27 @@ Dishcovery is an agent-assisted recipe discovery platform that allows users to e
 
 ## Completed Features
 
+### Latest Updates (Current Release) 🆕
+- **Comprehensive World Database** (186 countries, 780+ dishes)
+  - All regional dish files populated (Africa, Americas, Asia, Europe, Oceania)
+  - Dynamic metadata generation from dish data (single source of truth)
+  - Removed duplicate dishes from country pages
+  - Sustainable architecture that scales automatically
+
+- **"Surprise Me" Feature** (`SurpriseMeButton.tsx`)
+  - Random country selection from all 186 countries
+  - Instant navigation to country pages
+  - Beautiful gradient button design with dice emoji 🎲
+  - No login required - accessible to all users
+  - Integrated into HomePage prominently
+
+- **Data Architecture Refactor**
+  - Regional organization: `src/data/dishes/[region].ts`
+  - Minimal supplemental data: `countryInfo.ts` (186 countries)
+  - Dynamic generation: `countryMetadata.ts` auto-generates from dishes
+  - 90% reduction in metadata maintenance code
+  - Cannot get out of sync (dish data is authoritative)
+
 ### Phase 1: Enhanced World Map ✅
 - **Interactive Map Component** (`SimpleMap.tsx`)
   - Uses react-simple-maps with world-atlas data
@@ -110,9 +131,22 @@ Dishcovery is an agent-assisted recipe discovery platform that allows users to e
 }
 ```
 
-### Key Files
+### Latest Key Files
 ```
 src/
+├── components/
+│   └── SurpriseMeButton.tsx       # Random country navigation 🎲
+├── data/
+│   ├── dishes/
+│   │   ├── africa.ts              # ~54 African countries
+│   │   ├── americas.ts            # ~44 American countries
+│   │   ├── asia.ts                # ~48 Asian countries
+│   │   ├── europe.ts              # ~44 European countries
+│   │   ├── oceania.ts             # ~14 Oceanian countries
+│   │   └── index.ts               # Central export
+│   ├── countryInfo.ts             # Minimal country data (186 countries)
+│   ├── countryMetadata.ts         # Dynamic metadata generation
+│   └── nationalDishes.ts          # Main dishes export (refactored)
 ├── agents/
 │   ├── session/
 │   │   ├── sessionAgent.ts        # Auth logic & password hashing
@@ -273,7 +307,7 @@ src/
 - AI-powered dish recommendations
 - Dietary preference filtering
 - Ingredient-based search
-- "Surprise me" random dish feature
+- ✅ **"Surprise me" random country feature** - COMPLETED!
 
 **Gamification**
 - Achievements for visiting regions

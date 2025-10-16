@@ -1,4 +1,5 @@
 import { SimpleMap } from "@components/SimpleMap";
+import { SurpriseMeButton } from "@components/SurpriseMeButton";
 import "./HomePage.css";
 
 const HomePage = () => {
@@ -13,6 +14,9 @@ const HomePage = () => {
           Explore every coastline, mountain, and market through national dishes, culture-rich
           stories, and meticulous sourcing. Hover, tap, or let fate guide you to a new table.
         </p>
+        <div className="home-hero__actions">
+          <SurpriseMeButton />
+        </div>
       </div>
       <SimpleMap />
       <aside className="home-hero__note" aria-label="How to explore">

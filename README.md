@@ -4,11 +4,15 @@ Discover and contribute to national dishes from around the world through an inte
 
 ## ✨ Features
 
-- **Interactive World Map**: Click on any country to explore its culinary traditions
-- **Dish Discovery**: Browse thousands of traditional dishes organized by country
+- **Interactive World Map**: Explore 186+ countries with hover tooltips showing flags, population, capital, and dish counts
+- **Surprise Me Button**: Discover random countries instantly - let fate guide your culinary journey! 🎲
+- **Comprehensive Dish Database**: Browse 780+ traditional dishes organized by country and category
+- **Categorized Dishes**: Explore dishes by type (Main Courses, Desserts, Drinks, Vegetarian)
+- **Rich Country Pages**: Detailed country information with flags, statistics, and regional cuisine summaries
 - **Community Driven**: Share recipes, photos, and cultural stories
-- **Personal Collections**: Save dishes you want to try and track what you've eaten
-- **Modern UI/UX**: Beautiful, responsive design with smooth animations
+- **Personal Passport**: Track countries you've explored and dishes you want to try (requires login)
+- **Contribution System**: Submit your own dish discoveries to expand the global database (requires login)
+- **Modern UI/UX**: Beautiful, responsive design with smooth animations and glassmorphism effects
 
 ## 🚀 Getting Started
 
@@ -61,13 +65,26 @@ Discover and contribute to national dishes from around the world through an inte
 dishcovery/
 ├── src/
 │   ├── components/          # Reusable UI components
+│   │   ├── SurpriseMeButton.tsx  # Random country navigation
+│   │   ├── SimpleMap.tsx         # Interactive world map
+│   │   └── country/              # Country-specific components
 │   ├── pages/               # React Router views
+│   │   ├── HomePage.tsx          # Landing page with map
+│   │   ├── CountryPage.tsx       # Country detail pages
+│   │   ├── PassportPage.tsx      # User's culinary passport
+│   │   └── auth/                 # Login/signup pages
 │   ├── agents/              # Domain orchestration logic
+│   │   ├── recipeDiscoveryAgent.ts  # Dish data management
+│   │   └── session/              # Authentication logic
+│   ├── data/                # Dish and country datasets
+│   │   ├── dishes/               # Regional dish files
+│   │   ├── countryInfo.ts        # Country metadata (186 countries)
+│   │   ├── countryMetadata.ts    # Dynamic metadata generation
+│   │   └── nationalDishes.ts     # Main dish export
 │   ├── hooks/               # Reusable stateful utilities
-│   ├── data/                # Generated dish datasets
 │   ├── styles/              # Global styling entrypoint
 │   └── types/               # Ambient type declarations
-├── public/                  # Static assets
+├── public/                  # Static assets (flags, images)
 ├── docs/                    # Architecture, testing, and security guides
 └── tests/                   # Unit, integration, and regression suites
 ```
@@ -90,7 +107,11 @@ npm run build
 
 ## 🚢 Deployment
 
-The application is configured for deployment on Vercel with automatic CI/CD through GitHub Actions.
+This application can be deployed to multiple platforms. See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for detailed instructions for:
+- Vercel (recommended)
+- Netlify
+- GitHub Pages
+- Custom servers
 
 ## 🤝 Contributing
 
