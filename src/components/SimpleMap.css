@@ -1,0 +1,90 @@
+.simple-map-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #0a1f1c;
+  position: relative;
+}
+
+.simple-map-title {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.simple-map-tooltip {
+  position: fixed;
+  background: rgba(8, 20, 21, 0.95);
+  color: #f3f5f4;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(111, 237, 216, 0.25);
+  pointer-events: none;
+  z-index: 10000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  min-width: 200px;
+}
+
+.simple-map-tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.simple-map-tooltip-flag {
+  width: 32px;
+  height: 22px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.simple-map-tooltip-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f5f9f8;
+}
+
+.simple-map-tooltip-info {
+  font-size: 12px;
+  color: rgba(159, 232, 218, 0.85);
+  margin-bottom: 6px;
+}
+
+.simple-map-tooltip-dishes {
+  font-size: 12px;
+  color: rgba(159, 232, 218, 0.9);
+  font-weight: 500;
+}
+
+/* CRITICAL: Remove all default focus/active styles from SVG paths */
+.simple-map-svg {
+  outline: none !important;
+}
+
+.simple-map-svg path {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+.simple-map-svg path:focus {
+  outline: none !important;
+}
+
+.simple-map-svg path:active {
+  outline: none !important;
+}
+
+.simple-map-svg path:focus-visible {
+  outline: none !important;
+}
+
+/* Remove any browser default focus ring */
+.simple-map-svg *:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}

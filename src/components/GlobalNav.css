@@ -65,6 +65,90 @@
   color: rgba(255, 231, 220, 0.92);
 }
 
+.global-nav__link--cta {
+  background: rgba(111, 237, 216, 0.15);
+  border-color: rgba(111, 237, 216, 0.3);
+  color: rgba(238, 255, 251, 0.95);
+}
+
+.global-nav__link--cta:hover {
+  background: rgba(111, 237, 216, 0.25);
+  border-color: rgba(111, 237, 216, 0.45);
+}
+
+.global-nav__user-menu {
+  position: relative;
+}
+
+.global-nav__user-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(111, 237, 216, 0.2);
+  border: 1px solid rgba(111, 237, 216, 0.4);
+  color: rgba(238, 255, 251, 0.95);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 160ms ease;
+  font-family: "Inter", sans-serif;
+}
+
+.global-nav__user-button:hover {
+  background: rgba(111, 237, 216, 0.3);
+  border-color: rgba(111, 237, 216, 0.6);
+  transform: scale(1.05);
+}
+
+.global-nav__user-button:focus-visible {
+  outline: 2px solid rgba(255, 197, 150, 0.8);
+  outline-offset: 4px;
+}
+
+.global-nav__dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 180px;
+  background: rgba(8, 20, 21, 0.95);
+  border: 1px solid rgba(111, 237, 216, 0.25);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(16px);
+  z-index: 50;
+}
+
+.global-nav__dropdown-link,
+.global-nav__dropdown-button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(228, 244, 240, 0.9);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.global-nav__dropdown-link:hover,
+.global-nav__dropdown-button:hover {
+  background: rgba(111, 237, 216, 0.15);
+}
+
+.global-nav__dropdown-button {
+  color: rgba(255, 190, 150, 0.9);
+  margin-top: 4px;
+  border-top: 1px solid rgba(111, 237, 216, 0.15);
+  padding-top: 14px;
+}
+
 @media (max-width: 768px) {
   .global-nav {
     inset: 16px 16px auto;

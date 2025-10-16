@@ -1,4 +1,4 @@
-import WorldMap from "@components/WorldMap";
+import { SimpleMap } from "@components/SimpleMap";
 import "./HomePage.css";
 
 const HomePage = () => {
@@ -14,7 +14,7 @@ const HomePage = () => {
           stories, and meticulous sourcing. Hover, tap, or let fate guide you to a new table.
         </p>
       </div>
-      <WorldMap className="home-hero__map" />
+      <SimpleMap />
       <aside className="home-hero__note" aria-label="How to explore">
         <p>
           Use your keyboard or mouse to highlight countries. Activate a country to learn about its

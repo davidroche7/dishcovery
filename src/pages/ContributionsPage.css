@@ -1,0 +1,177 @@
+.contributions-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.contributions-page__header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.contributions-page__header h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: rgba(238, 247, 244, 0.96);
+  margin: 0 0 12px 0;
+}
+
+.contributions-page__subtitle {
+  font-size: 1.05rem;
+  color: rgba(159, 232, 218, 0.85);
+  margin: 0 0 24px 0;
+}
+
+.contributions-page__cta {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: rgba(111, 237, 216, 0.2);
+  border: 1px solid rgba(111, 237, 216, 0.4);
+  color: rgba(238, 255, 251, 0.95);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.contributions-page__cta:hover {
+  background: rgba(111, 237, 216, 0.3);
+  border-color: rgba(111, 237, 216, 0.6);
+  transform: translateY(-2px);
+}
+
+.contributions-page__empty {
+  background: rgba(8, 20, 21, 0.4);
+  border: 1px dashed rgba(111, 237, 216, 0.3);
+  border-radius: 12px;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.contributions-page__empty p {
+  font-size: 1.1rem;
+  color: rgba(159, 232, 218, 0.85);
+  margin: 0 0 24px 0;
+}
+
+.contributions-page__empty-cta {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: rgba(111, 237, 216, 0.2);
+  border: 1px solid rgba(111, 237, 216, 0.4);
+  color: rgba(238, 255, 251, 0.95);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.contributions-page__empty-cta:hover {
+  background: rgba(111, 237, 216, 0.3);
+  border-color: rgba(111, 237, 216, 0.6);
+}
+
+.contributions-page__list {
+  display: grid;
+  gap: 20px;
+}
+
+.contribution-card {
+  background: rgba(8, 20, 21, 0.6);
+  border: 1px solid rgba(111, 237, 216, 0.2);
+  border-radius: 12px;
+  padding: 24px;
+  transition: all 0.2s ease;
+}
+
+.contribution-card:hover {
+  border-color: rgba(111, 237, 216, 0.4);
+  background: rgba(8, 20, 21, 0.8);
+}
+
+.contribution-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.contribution-card__title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: rgba(238, 247, 244, 0.96);
+  margin: 0;
+}
+
+.contribution-card__status {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.contribution-card__status--pending {
+  background: rgba(255, 193, 7, 0.15);
+  color: rgba(255, 220, 100, 0.95);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.contribution-card__status--approved {
+  background: rgba(76, 175, 80, 0.15);
+  color: rgba(129, 255, 133, 0.95);
+  border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.contribution-card__status--rejected {
+  background: rgba(255, 99, 71, 0.15);
+  color: rgba(255, 150, 130, 0.95);
+  border: 1px solid rgba(255, 99, 71, 0.3);
+}
+
+.contribution-card__meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: rgba(159, 232, 218, 0.75);
+}
+
+.contribution-card__category {
+  text-transform: capitalize;
+}
+
+.contribution-card__description {
+  color: rgba(238, 247, 244, 0.85);
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+}
+
+.contribution-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.contribution-card__tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(111, 237, 216, 0.15);
+  border: 1px solid rgba(111, 237, 216, 0.3);
+  color: rgba(159, 232, 218, 0.9);
+  font-size: 0.85rem;
+  text-transform: capitalize;
+}
+
+@media (max-width: 768px) {
+  .contributions-page {
+    padding: 24px 16px;
+  }
+
+  .contribution-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

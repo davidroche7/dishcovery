@@ -260,6 +260,9 @@ export const WorldMap = ({ className }: { className?: string }) => {
     const metadata = getCountryMetadata(tooltip.iso2);
     if (!metadata) return null;
 
+    const dishInfo = dishCounts.get(tooltip.iso2);
+    const dishCount = dishInfo?.dishCount ?? 0;
+
     const content = (
       <div className="map-tooltip__card" role="status">
         <img
@@ -273,6 +276,9 @@ export const WorldMap = ({ className }: { className?: string }) => {
         <div className="map-tooltip__text">
           <span className="map-tooltip__country">{metadata.name}</span>
           <span className="map-tooltip__hook">{metadata.cuisineSummary}</span>
+          <span className="map-tooltip__stats">
+            {metadata.populationMillions}M people · {dishCount} {dishCount === 1 ? 'dish' : 'dishes'}
+          </span>
         </div>
       </div>
     );

@@ -1,0 +1,65 @@
+.dish-category {
+  margin-bottom: 3.5rem;
+}
+
+.dish-category__header {
+  margin-bottom: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dish-category__title {
+  font-family: "Playfair Display", "Georgia", serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: #f5f9f8;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dish-category__icon {
+  font-size: 1.6rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 8px rgba(115, 237, 220, 0.25));
+}
+
+.dish-category__divider {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(115, 237, 220, 0.4) 0%,
+    rgba(115, 237, 220, 0.1) 50%,
+    transparent 100%
+  );
+  border-radius: 999px;
+}
+
+.dish-category__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .dish-category {
+    margin-bottom: 2.5rem;
+  }
+
+  .dish-category__title {
+    font-size: 1.5rem;
+  }
+
+  .dish-category__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .dish-category__grid {
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  }
+}
